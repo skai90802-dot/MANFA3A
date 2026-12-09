@@ -9,24 +9,31 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowInsets;
+import android.provider.MediaStore;
 import android.webkit.GeolocationPermissions;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.ValueCallback;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import java.io.File;
 
 /** Shows the published Manfa3a web app full screen. */
 public class MainActivity extends Activity {
     private static final String HOST = "manfa3a.macaly.app";
     private static final String HOME = "https://" + HOST + "/";
     private static final int LOCATION = 1;
+    private static final int PICK = 2;
 
     private WebView web;
     private String geoOrigin;
     private GeolocationPermissions.Callback geoCallback;
+    private ValueCallback<Uri[]> filePicker;
+    private File cameraFile;
+    private Uri cameraUri;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -88,6 +95,33 @@ public class MainActivity extends Activity {
                             Manifest.permission.ACCESS_COARSE_LOCATION}, LOCATION);
                 }
             }
+
+            // Photo upload in the chat: camera or gallery.
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (filePicker != null) filePicker.onReceiveValue(null);
+                filePicker = callback;
+                try {
+                    Intent intent;
+                    if (params.isCaptureEnabled()) {
+                        cameraFile = File.createTempFile("photo", ".jpg", getCacheDir());
+                        cameraUri = Uri.parse("content://" + getPackageName() + ".photos/" + cameraFile.getName());
+                        intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                        intent.putExtra(MediaStore.EXTRA_OUTPUT, cameraUri);
+                        intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    } else {
+                        cameraFile = null;
+                        intent = new Intent(Intent.ACTION_GET_CONTENT);
+                        intent.addCategory(Intent.CATEGORY_OPENABLE);
+                        intent.setType("image/*");
+                    }
+                    startActivityForResult(intent, PICK);
+                } catch (Exception e) {
+                    filePicker = null;
+                    callback.onReceiveValue(null);
+                }
+                return true;
+            }
         });
 
         if (state == null || web.restoreState(state) == null) web.loadUrl(HOME);
@@ -103,6 +137,18 @@ public class MainActivity extends Activity {
             geoCallback.invoke(geoOrigin, hasLocation(), false);
             geoCallback = null;
         }
+    }
+
+    @Override
+    protected void onActivityResult(int code, int result, Intent data) {
+        if (code != PICK || filePicker == null) return;
+        Uri[] picked = null;
+        if (result == RESULT_OK) {
+            if (data != null && data.getData() != null) picked = new Uri[] {data.getData()};
+            else if (cameraFile != null && cameraFile.length() > 0) picked = new Uri[] {cameraUri};
+        }
+        filePicker.onReceiveValue(picked);
+        filePicker = null;
     }
 
     @Override

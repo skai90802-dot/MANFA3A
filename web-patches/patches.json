@@ -1,0 +1,65 @@
+{
+  "note": "Apply with Macaly edit_file, in order. Each file lists edits {oldText,newText}. Untested: run .sandbox/check-errors --strict after.",
+  "convex/app.ts": [
+    {
+      "oldText": "    const profile = {\n      name: user.name ?? '',",
+      "newText": "    const profile = {\n      id: user._id,\n      name: user.name ?? '',"
+    }
+  ],
+  "src/routes/index.tsx": [
+    {
+      "oldText": "import type { LatLng } from '../components/map-view'\n",
+      "newText": "import type { LatLng } from '../components/map-view'\nimport { Chat } from '../components/chat'\n"
+    },
+    {
+      "oldText": "        <Contact contact={active.contact} />\n",
+      "newText": "        <Contact contact={active.contact} />\n        {active.workerId && <Chat requestId={active._id} workerId={active.workerId} />}\n"
+    },
+    {
+      "oldText": "              <p className=\"text-sm text-muted-foreground\">Waiting for the plumber to answer</p>\n            )}\n",
+      "newText": "              <p className=\"text-sm text-muted-foreground\">Waiting for the plumber to answer</p>\n            )}\n            <Chat requestId={active._id} workerId={o.workerId} />\n"
+    },
+    {
+      "oldText": "  const geo = useGeo(setHere)\n",
+      "newText": "  const geo = useGeo(setHere)\n  const [radius, setRadius] = useState(10)\n  useEffect(() => {\n    geo.locate()\n    // eslint-disable-next-line react-hooks/exhaustive-deps\n  }, [])\n"
+    },
+    {
+      "oldText": "  const open = here ? [...data.open].sort((a, b) => (far(a) ?? Infinity) - (far(b) ?? Infinity)) : data.open\n",
+      "newText": "  // Only requests within the chosen distance, plus any the plumber already negotiates.\n  const open = here\n    ? data.open\n        .filter((r) => r.offer || (far(r) !== undefined && far(r)! <= radius))\n        .sort((a, b) => (far(a) ?? Infinity) - (far(b) ?? Infinity))\n    : []\n"
+    },
+    {
+      "oldText": "          ...data.open.flatMap((r) =>",
+      "newText": "          ...open.flatMap((r) =>"
+    },
+    {
+      "oldText": "          idle: 'Press the locate button to see the nearest requests first',",
+      "newText": "          idle: 'Allow your location to see the requests near you',"
+    },
+    {
+      "oldText": "          set: 'Nearest first. Distances are approximate, in a straight line',",
+      "newText": "          set: 'Requests near you, nearest first. Distances are approximate, in a straight line',"
+    },
+    {
+      "oldText": "          <Contact contact={j.contact} />\n",
+      "newText": "          <Contact contact={j.contact} />\n          <Chat requestId={j._id} workerId={data.profile.id} />\n"
+    },
+    {
+      "oldText": "      <Title>Requests in your wilaya</Title>\n      {!data.open.length && <p className=\"text-muted-foreground\">No requests yet. They appear here as they arrive.</p>}\n",
+      "newText": "      <Title>Requests near you</Title>\n      <div className=\"flex gap-2\" role=\"group\" aria-label=\"Distance\">\n        {[5, 10, 25, 50].map((k) => (\n          <button key={k} type=\"button\" aria-pressed={radius === k} className={`${tileState(radius === k)} flex-1 !p-2 text-sm`} onClick={() => setRadius(k)}>{k} km</button>\n        ))}\n      </div>\n      {!here && <p className=\"text-muted-foreground\">Allow your location to see the requests near you.</p>}\n      {here && !open.length && <p className=\"text-muted-foreground\">No requests within {radius} km yet. They appear here as they arrive.</p>}\n"
+    },
+    {
+      "oldText": "action=\"Offer\" onSend={(n) => void run(offer({ requestId: r._id, price: n }))} />\n",
+      "newText": "action=\"Offer\" onSend={(n) => void run(offer({ requestId: r._id, price: n }))} />\n            {o && <Chat requestId={r._id} workerId={data.profile.id} />}\n"
+    }
+  ],
+  "src/routes/privacy.tsx": [
+    {
+      "oldText": "your requests, offers and ratings, and your location if you choose to add it.",
+      "newText": "your requests, offers and ratings, the messages and photos you send in a conversation, and your location if you choose to add it."
+    },
+    {
+      "oldText": "<h2 className=\"font-bold\">Services we rely on</h2>",
+      "newText": "<h2 className=\"font-bold\">Messages and photos</h2>\n      <p>Only the customer and the plumber in a conversation can see its messages and photos. They are deleted when the request is closed or cancelled, when an offer is declined, or when you delete your account. Do not send photos of people or personal documents.</p>\n      <h2 className=\"font-bold\">Services we rely on</h2>"
+    }
+  ]
+}
