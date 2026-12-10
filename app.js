@@ -5,6 +5,10 @@ const SERVICES = {
 const MIN = 500, STEP = 100;
 const WILAYAS = "أدرار,الشلف,الأغواط,أم البواقي,باتنة,بجاية,بسكرة,بشار,البليدة,البويرة,تمنراست,تبسة,تلمسان,تيارت,تيزي وزو,الجزائر,الجلفة,جيجل,سطيف,سعيدة,سكيكدة,سيدي بلعباس,عنابة,قالمة,قسنطينة,المدية,مستغانم,المسيلة,معسكر,ورقلة,وهران,البيض,إليزي,برج بوعريريج,بومرداس,الطارف,تندوف,تيسمسيلت,الوادي,خنشلة,سوق أهراس,تيبازة,ميلة,عين الدفلى,النعامة,عين تموشنت,غرداية,غليزان,تيميمون,برج باجي مختار,أولاد جلال,بني عباس,عين صالح,عين قزام,تقرت,جانت,المغير,المنيعة".split(",");
 
+// Accounts are phone + password. Supabase's free email login stores the number as an address; nothing is sent to it.
+const PHONE_DOMAIN = "@skai90802-dot.github.io";
+const cleanPhone = (v) => v.replace(/[\s.-]/g, "").replace(/^(\+213|00213)/, "0");
+const accountPhone = () => user?.email?.endsWith(PHONE_DOMAIN) ? user.email.slice(1, -PHONE_DOMAIN.length) : "";
 const $ = (id) => document.getElementById(id);
 const db = window.supabase && CONFIG.key ? window.supabase.createClient(CONFIG.url, CONFIG.key) : null;
 let thread = null, chatTimer = 0, data = null, user = null, screen = "home", seen = "", map = null, markers = null, here = null, order = null;
@@ -175,33 +179,35 @@ function workerView() {
 }
 
 function authView() {
-  const email = h("input", { type: "email", placeholder: "Email", required: true, autocomplete: "email" });
+  const tel = h("input", { type: "tel", placeholder: "Phone (0550123456)", required: true, autocomplete: "tel", dir: "ltr" });
   const pass = h("input", { type: "password", placeholder: "Password (8 characters or more)", required: true, minLength: 8 });
   const run = async (create) => {
-    if (!email.reportValidity() || !pass.reportValidity()) return;
+    if (!tel.reportValidity() || !pass.reportValidity()) return;
     say("");
-    const creds = { email: email.value, password: pass.value };
+    const phone = cleanPhone(tel.value);
+    if (!/^0[5-7][0-9]{8}$/.test(phone)) return say("Invalid phone number (example: 0550123456)");
+    const creds = { email: "p" + phone + PHONE_DOMAIN, password: pass.value };
     const { data: out, error } = create ? await db.auth.signUp(creds) : await db.auth.signInWithPassword(creds);
     if (error) return say(error.message);
-    if (!out.session) return say("Check your email to confirm, then sign in.");
+    if (!out.session) return say("Sign-up is not ready yet. Try again later.");
     screen = "home";
     await refresh(true);
   };
-  return [h("form", { className: "panel", onsubmit: (e) => { e.preventDefault(); run(false); } }, title("Sign in"), email, pass,
+  return [h("form", { className: "panel", onsubmit: (e) => { e.preventDefault(); run(false); } }, title("Sign in"), tel, pass,
     h("button", { className: "btn" }, "Sign in"), btn("Create a new account", () => run(true)), btn("← Back", () => go("home"), "link"))];
 }
 
 function profileView() {
   const p = data?.profile ?? {};
   const full = h("input", { placeholder: "Name", maxLength: 40, required: true, value: p.name ?? "" });
-  const tel = h("input", { placeholder: "Phone (0550123456)", inputMode: "tel", required: true, value: p.phone ?? "" });
+  const tel = h("input", { placeholder: "Phone (0550123456)", inputMode: "tel", required: true, value: p.phone || accountPhone(), readOnly: !!accountPhone(), dir: "ltr" });
   const wilaya = h("select", { required: true }, h("option", { value: "" }, "Choose your wilaya"), WILAYAS.map((w) => h("option", { value: w }, w)));
   wilaya.value = p.wilaya ?? "";
   const role = h("select", { disabled: !!p.role }, h("option", { value: "client" }, "I need a plumber"), h("option", { value: "worker" }, "I am a plumber"));
   role.value = p.role ?? "client";
   const save = async (e) => {
     e.preventDefault();
-    if (await call("save_profile", { p_role: role.value, p_name: full.value, p_phone: tel.value.replace(/\s/g, ""), p_wilaya: wilaya.value })) {
+    if (await call("save_profile", { p_role: role.value, p_name: full.value, p_phone: cleanPhone(tel.value), p_wilaya: wilaya.value })) {
       screen = "home";
       await refresh(true);
     }
