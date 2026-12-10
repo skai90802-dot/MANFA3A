@@ -1,6 +1,11 @@
 # MANFA3A
-Find a faucet plumber and offer a price (500–5000 DZD).
+Customers request a faucet plumber, both sides negotiate the price, phone numbers are shown only after agreement.
 
-Static web app, no build step: `index.html`, `style.css`, `app.js`. Map: Leaflet + OpenStreetMap.
+Static app (GitHub Pages) + Supabase.
 
-Limits: requests are stored only on the user's device. Sending them to real plumbers needs a backend.
+## Setup
+1. Supabase > SQL Editor: run `supabase/schema.sql` once.
+2. Supabase > Authentication > Sign In / Providers > Email: turn off "Confirm email" (for testing).
+3. Put the publishable (anon) key in `config.js`. Never the service_role / secret key.
+
+Map: Leaflet + OpenStreetMap. Not included yet: chat, password reset, Arabic/French, terms and privacy pages.

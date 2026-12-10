@@ -37,3 +37,21 @@ textarea{display:block;width:100%;background:#252a33;border-radius:12px;padding:
 small{color:#aab3bf}
 .btn{background:#22d3ee;color:#06222a;border-radius:14px;padding:15px;font-weight:700}
 .link{background:none;color:#aab3bf;padding:6px}
+input,select{width:100%;font:inherit;color:#fff;background:#252a33;border:0;border-radius:14px;padding:14px}
+h2{font-size:19px}
+.panel,.card-box{background:#171a20;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.panel:first-child{margin-top:-20px;position:relative;z-index:1}
+.muted{color:#aab3bf;font-size:14px}
+.plain{background:#252a33;border-radius:14px;padding:12px}
+.row{display:flex;gap:6px}.row button{flex:1}
+.round2{width:52px;height:52px;border-radius:50%;background:#252a33}
+a{color:#22d3ee}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.photos button{background:none;padding:0}
+.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+#msg{margin:8px;padding:12px;border:1px solid #f87171;border-radius:14px;color:#fca5a5;position:relative;z-index:2}
+nav{display:flex;flex-direction:column;padding:0}
+nav .me{padding:28px 20px;border-bottom:1px solid #333a45;font-weight:700;background:none;color:#fff}
+nav .items{flex:1}
+nav button.item{display:block;width:100%;text-align:left;background:none;padding:16px 20px}
+nav button.btn{margin:16px;width:auto;text-align:center;background:#22d3ee;color:#06222a}
