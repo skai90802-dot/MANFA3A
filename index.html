@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090c">
+<title>MANFA3A</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <section class="mapbox">
+    <div id="map"></div>
+    <button id="menuBtn" class="round" aria-label="Menu">☰</button>
+    <div class="label"><small>Service location</small><span id="place">Move the map</span></div>
+    <div class="pin">🚰</div>
+    <button id="locate" class="round" aria-label="My location">➤</button>
+  </section>
+
+  <section class="sheet">
+    <button class="search" data-service="Plumbing">🔍 What needs fixing, and for how much?</button>
+    <div id="history"></div>
+  </section>
+
+  <section class="grid">
+    <button class="card" data-service="Faucet repair"><span>Faucet repair</span><i>🚰</i></button>
+    <button class="card" data-service="Water leak"><span>Water leak</span><i>💧</i></button>
+    <button class="card small" data-service="Installation"><span>Installation</span><i>🛠️</i></button>
+    <button class="card small" data-service="Emergency"><span>Emergency</span><i>🚨</i></button>
+  </section>
+</main>
+
+<div id="shade" hidden></div>
+<nav id="menu" hidden>
+  <b>MANFA3A</b>
+  <button data-view="home">🔧 Find a plumber</button>
+  <button data-view="history">🕘 My requests</button>
+  <button data-view="clear">🗑️ Clear my data</button>
+</nav>
+
+<dialog id="order">
+  <form method="dialog">
+    <h2 id="title"></h2>
+    <label>Describe the problem<textarea id="note" rows="3" maxlength="300"></textarea></label>
+    <label>Your offer (DZD)</label>
+    <div class="price"><button type="button" id="minus">−</button><output id="price"></output><button type="button" id="plus">+</button></div>
+    <small id="range"></small>
+    <button class="btn" value="save">Save request</button>
+    <button class="link" value="cancel">Cancel</button>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

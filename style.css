@@ -1,0 +1,39 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#07090c;color:#fff;font-family:system-ui,sans-serif}
+button,textarea{font:inherit;color:inherit;border:0}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.app{max-width:430px;margin:0 auto}
+.mapbox{position:relative;height:44vh;min-height:280px;isolation:isolate}
+#map{height:100%;background:#2a313b}
+.leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.85)}
+.round{position:absolute;z-index:1000;width:48px;height:48px;border-radius:50%;background:#171a20;font-size:20px}
+#menuBtn{top:14px;left:14px}
+#locate{right:14px;bottom:30px}
+.label,.pin{position:absolute;left:50%;z-index:1000;pointer-events:none;transform:translateX(-50%)}
+.label{bottom:calc(50% + 58px);background:#171a20;border-radius:12px;padding:8px 16px;white-space:nowrap;font-size:14px}
+.label small{display:block;color:#aab3bf;font-size:11px}
+.pin{bottom:calc(50% + 14px);width:40px;height:40px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.pin:after{content:"";position:absolute;top:40px;width:2px;height:14px;background:#fff}
+.sheet,.grid{background:#171a20;border-radius:24px;padding:16px}
+.sheet{position:relative;margin-top:-20px;z-index:1}
+.search{width:100%;text-align:left;background:#252a33;border-radius:16px;padding:18px;font-size:17px}
+.item{padding:12px 6px 0}
+.item small{display:block;color:#aab3bf}
+.grid{margin-top:6px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#252a33;border-radius:16px;padding:12px;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-size:14px}
+.card i{font-style:normal;font-size:56px;align-self:flex-end;line-height:1}
+.card.small{min-height:84px}.card.small i{font-size:36px}
+#shade{position:fixed;inset:0;background:#0009;z-index:1500}
+nav{position:fixed;top:0;bottom:0;left:0;width:min(80%,330px);background:#171a20;z-index:1600;padding:28px 0}
+nav b{display:block;padding:0 20px 18px}
+nav button{display:block;width:100%;text-align:left;background:none;padding:15px 20px}
+dialog{margin:auto auto 0;width:100%;max-width:430px;background:#171a20;color:#fff;border:0;border-radius:24px 24px 0 0;padding:20px}
+dialog::backdrop{background:#0009}
+form{display:flex;flex-direction:column;gap:12px}
+textarea{display:block;width:100%;background:#252a33;border-radius:12px;padding:12px;margin-top:6px}
+.price{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:700}
+.price button{width:56px;height:56px;border-radius:50%;background:#252a33}
+small{color:#aab3bf}
+.btn{background:#22d3ee;color:#06222a;border-radius:14px;padding:15px;font-weight:700}
+.link{background:none;color:#aab3bf;padding:6px}
