@@ -55,3 +55,17 @@ nav .me{padding:28px 20px;border-bottom:1px solid #333a45;font-weight:700;backgr
 nav .items{flex:1}
 nav button.item{display:block;width:100%;text-align:left;background:none;padding:16px 20px}
 nav button.btn{margin:16px;width:auto;text-align:center;background:#22d3ee;color:#06222a}
+nav{inset-inline-start:0;inset-inline-end:auto;overflow-y:auto}
+nav button.item,nav a.item{display:block;width:100%;text-align:start;background:none;color:#fff;text-decoration:none;padding:12px 20px}
+.search,.card{text-align:start}
+.agree{display:flex;gap:10px;font-size:14px}
+.agree input{width:20px;height:20px;flex:none}
+.bubbles{display:flex;flex-direction:column;gap:6px;max-height:45vh;overflow-y:auto}
+.bubbles p{display:flex}
+.bubbles p span{background:#252a33;border-radius:14px;padding:8px 12px;overflow-wrap:anywhere;max-width:85%}
+.bubbles p.mine{justify-content:flex-end}
+.bubbles p.mine span{background:#22d3ee;color:#06222a}
+.send{display:flex;gap:8px}
+.doc{max-width:430px;margin:0 auto;padding:20px;line-height:1.7}
+.doc h2{margin-top:18px}
+.doc section{margin-bottom:32px}

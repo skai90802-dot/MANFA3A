@@ -8,4 +8,4 @@ Static app (GitHub Pages) + Supabase.
 2. Supabase > Authentication > Sign In / Providers > Email: turn off "Confirm email" (for testing).
 3. Put the publishable (anon) key in `config.js`. Never the service_role / secret key.
 
-Map: Leaflet + OpenStreetMap. Not included yet: chat, password reset, Arabic/French, terms and privacy pages.
+Map: Leaflet + OpenStreetMap. Run `supabase/chat.sql` after the schema. Not included yet: push notifications, password reset, phone verification.
